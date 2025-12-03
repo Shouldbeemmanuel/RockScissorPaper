@@ -76,3 +76,19 @@ function updateScore() {
     ".js-score"
   ).innerHTML = `Win: ${score.wins}, Loss: ${score.losses}, Draw: ${score.draw}`;
 }
+
+let isAutoPlaying = false;
+let intervalId;
+
+function autoplay() {
+  if (!isAutoPlaying) {
+    intervalId = setInterval(function () {
+      const playerMove = pickComputerMove();
+      playGame(playerMove);
+    }, 3000);
+    isAutoPlaying = true;
+  } else {
+    clearInterval(intervalId);
+    isAutoPlaying = false;
+  }
+}
