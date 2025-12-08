@@ -4,6 +4,30 @@ let score = JSON.parse(localStorage.getItem("score")) || {
   draw: 0,
 };
 
+document.querySelector(".js-rock-button").addEventListener("click", () => {
+  playGame("Rock");
+});
+
+document.querySelector(".js-scissor-button").addEventListener("click", () => {
+  playGame("Scissor");
+});
+
+document.querySelector(".js-paper-button").addEventListener("click", () => {
+  playGame("Paper");
+});
+
+document.body.addEventListener("keydown", (event) => {
+  if(event.key === 'r'){
+    playGame('Rock');
+  }
+  else if(event.key === 's'){
+    playGame('Scissor');
+  }
+  else if(event.key === 'p'){
+    playGame('Paper');
+  }
+});
+
 function playGame(playerMove) {
   const computerMove = pickComputerMove();
 
@@ -82,13 +106,15 @@ let intervalId;
 
 function autoplay() {
   if (!isAutoPlaying) {
-    intervalId = setInterval(function () {
+    intervalId = setInterval(() => {
       const playerMove = pickComputerMove();
       playGame(playerMove);
-    }, 3000);
+    }, 1000);
+    document.querySelector(".autoplayBtn").innerHTML = "Stop auto play";
     isAutoPlaying = true;
   } else {
     clearInterval(intervalId);
+    document.querySelector(".autoplayBtn").innerHTML = "Auto Play";
     isAutoPlaying = false;
   }
 }
