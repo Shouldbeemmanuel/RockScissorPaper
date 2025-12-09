@@ -19,17 +19,9 @@
         <p class="js-move move"></p>
         <p class="js-score score"></p>
 
-        <button class="reset-btn" onclick="
-            score.wins = 0;
-            score.losses = 0;
-            score.draw = 0;
-            localStorage.removeItem('score');
-            updateScore();
-        ">Reset Score</button>
+        <button class="reset-btn js-reset-button">Reset Score</button>
 
-        <button class="autoplayBtn" onclick="
-            autoplay();
-        ">Auto Play</button>
+        <button class="autoplayBtn js-autoplay-button">Auto Play</button>
 
         <script src="index.js"></script>
     </body>

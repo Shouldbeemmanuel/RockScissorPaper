@@ -16,15 +16,33 @@ document.querySelector(".js-paper-button").addEventListener("click", () => {
   playGame("Paper");
 });
 
+document.querySelector(".js-reset-button").addEventListener("click", () => {
+  (score.wins = 0),
+    (score.losses = 0),
+    (score.draw = 0),
+    localStorage.clear(),
+    updateScore();
+});
+
+document.querySelector(".js-autoplay-button").addEventListener("click", () => {
+  autoplay();
+});
+
 document.body.addEventListener("keydown", (event) => {
-  if(event.key === 'r'){
-    playGame('Rock');
-  }
-  else if(event.key === 's'){
-    playGame('Scissor');
-  }
-  else if(event.key === 'p'){
-    playGame('Paper');
+  if (event.key === "r") {
+    playGame("Rock");
+  } else if (event.key === "s") {
+    playGame("Scissor");
+  } else if (event.key === "p") {
+    playGame("Paper");
+  } else if (event.key === "a") {
+    autoplay();
+  } else if (event.key === "Escape") {
+    score.wins = 0;
+    score.losses = 0;
+    score.draw = 0;
+    localStorage.clear();
+    updateScore();
   }
 });
 
@@ -75,6 +93,22 @@ function playGame(playerMove) {
   updateScore();
 
   localStorage.setItem("score", JSON.stringify(score));
+
+  if(score.wins === 3){
+    alert('You Won the Game!!!');
+    score.wins = 0;
+    score.losses = 0;
+    score.draw = 0;
+    localStorage.clear();
+    updateScore();
+  } else if(score.losses === 3){
+    alert('You Lost the Game!!!');
+    score.wins = 0;
+    score.losses = 0;
+    score.draw = 0;
+    localStorage.clear();
+    updateScore();
+  }
 
   //                 alert(`You picked ${playerMove}. Computer Picked ${computerMove}. ${result}
   // Wins: ${score.wins}, Losses: ${score.losses}, Draws: ${score.draw}`);
